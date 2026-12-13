@@ -1,0 +1,40 @@
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: shipnow-api
+    restart: unless-stopped
+
+    ports:
+      - "${PORT:-8080}:8080"
+
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      MONGODB_URI: ${MONGODB_URI:?MONGODB_URI debe estar definida en .env}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET debe estar definido en .env}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      UPLOAD_DIR: uploads
+      MAX_FILE_SIZE_MB: ${MAX_FILE_SIZE_MB:-5}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-900000}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-100}
+      INTERNAL_ENDPOINTS_ENABLED: "false"
+
+    volumes:
+      - uploads_data:/app/uploads
+      - logs_data:/app/logs
+
+    networks:
+      - shipnow-network
+
+volumes:
+  uploads_data:
+  logs_data:
+
+networks:
+  shipnow-network:
+    driver: bridge

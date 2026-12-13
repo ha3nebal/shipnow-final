@@ -29,3 +29,19 @@ Thumbs.db
 
 # Editors
 .vscode/
+
+# Test uploads
+uploads-test/
+
+# Sensitive session files
+cookies.txt
+
+# Local test files
+falso.pdf
+prueba.pdf
+prueba.txt
+
+# Archivos temporales de pruebas HTTP
+cookies-*.txt
+headers-*.txt
+respuesta-*.json
